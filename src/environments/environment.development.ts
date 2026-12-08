@@ -1,7 +1,7 @@
 export const environment = {
-  production: true,
-  companyName: 'GifsApp',
-  companyName2: 'GiffsApp CO.',
+  production: false,
+  companyName: 'DskLabs Dev',
+  companyName2: 'DskGifs App',
   companySlogan: 'Find the best GIFs¡',
 
   // ApiKeys
