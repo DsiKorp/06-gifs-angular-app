@@ -1,6 +1,6 @@
 # Gifs App Angular
 
-Aplicación web construida con Angular 21 para explorar GIFs desde la API de Giphy. La app permite ver tendencias, buscar por texto y revisar el historial de búsquedas persistido en `localStorage`.
+Aplicación web construida con Angular 22 para explorar GIFs desde la API de Giphy. La app permite ver tendencias, buscar por texto y revisar el historial de búsquedas persistido en `localStorage`.
 
 ## Descripción
 
@@ -18,13 +18,14 @@ El proyecto está organizado como una SPA con rutas lazy loaded, componentes sta
 
 ## Stack técnico
 
-- Angular 21
-- TypeScript
+- Angular 22
+- TypeScript 6
 - Angular Router
 - Angular HttpClient con `withFetch()`
 - Signals para manejo de estado local
 - Tailwind CSS 4
 - RxJS
+- Vitest para pruebas unitarias
 
 ## Estructura principal
 
@@ -92,8 +93,8 @@ El historial se almacena en el navegador y se reutiliza para:
 
 ## Requisitos
 
-- Node.js 20 o superior recomendado.
-- npm 11 o compatible.
+- Node.js `^22.22.3`, `^24.15.0` o `>=26.0.0` (requisitos del Angular CLI 22).
+- npm 8 o superior.
 
 ## Instalación
 
@@ -131,7 +132,7 @@ dist/gifs-app-angular
 npm test
 ```
 
-El proyecto incluye configuración para pruebas unitarias, aunque actualmente el repositorio solo contiene una especificación base en `src/app/app.spec.ts`.
+Las pruebas unitarias se ejecutan con Vitest mediante el builder `@angular/build:unit-test`. Actualmente el repositorio solo contiene una especificación base en `src/app/app.spec.ts`, y su caso `should render title` falla porque sigue buscando el `<h1>Hello, gifs-app-angular</h1>` del scaffold inicial, que ya no existe en `src/app/app.html`.
 
 ## Configuración de entorno
 
@@ -152,6 +153,7 @@ La carpeta `public/` contiene los recursos visuales usados por la interfaz, por 
 
 - `GifSearch.png`
 - `IcoGifSearch.png`
+- `IcoGifSearch.ico`
 - `favicon.ico`
 
 ## Decisiones de implementación observadas en el código
@@ -164,11 +166,13 @@ La carpeta `public/` contiene los recursos visuales usados por la interfaz, por 
 
 ## Estado actual del proyecto
 
-Durante la revisión se verificó que el proyecto compila correctamente con:
+El proyecto está actualizado a Angular 22 (con TypeScript 6, Tailwind CSS 4.3 y Vitest 5) y compila correctamente con:
 
 ```bash
 npm run build
 ```
+
+El servidor de desarrollo (`npm start`) responde correctamente y el bundle de estilos se genera con Tailwind.
 
 ## Posibles mejoras
 
