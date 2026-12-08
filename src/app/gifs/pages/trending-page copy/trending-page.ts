@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { GifsService } from 'src/app/gifs/services/gifs.service';
+import { GifsService } from '../../services/gifs.service';
 import { ScrollStateService } from '../../../shared/services/scroll-state.service';
 import { MasonryGrid } from '../../components/masonry-grid/masonry-grid';
 

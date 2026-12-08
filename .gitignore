@@ -39,6 +39,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Local tooling
+/.bdbcopilot/
+
 # System files
 .DS_Store
 Thumbs.db

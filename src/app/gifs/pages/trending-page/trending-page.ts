@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 //import { GifList } from "../../components/gif-list/gif-list";
-import { GifsService } from 'src/app/gifs/services/gifs.service';
+import { GifsService } from '../../services/gifs.service';
 import { ScrollStateService } from '../../../shared/services/scroll-state.service';
 
 // const imageUrls: string[] = [

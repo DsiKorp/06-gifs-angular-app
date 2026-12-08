@@ -1,4 +1,4 @@
-import { GiphyItem } from "src/app/gifs/interfaces/giphy.interfaces";
+import { GiphyItem } from "../interfaces/giphy.interfaces";
 import { Gif } from "../interfaces/gif.interface";
 
 export class GifMapper {

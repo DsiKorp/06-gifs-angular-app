@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from "@angular/router";
-import { GifsService } from 'src/app/gifs/services/gifs.service';
+import { GifsService } from '../../../services/gifs.service';
 
 interface MenuOption {
   icon: string;

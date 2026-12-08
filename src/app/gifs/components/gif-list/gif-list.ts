@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { GifListItem } from "./gif-list-item/gif-list-item";
-import { Gif } from 'src/app/gifs/interfaces/gif.interface';
+import { Gif } from '../../interfaces/gif.interface';
 
 @Component({
   selector: 'gif-list',
