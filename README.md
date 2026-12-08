@@ -54,6 +54,9 @@ src/
 	environments/
 		environment.ts
 		environment.development.ts
+		environment.generated.ts   # generado, no versionado
+scripts/
+	generate-env.mjs
 ```
 
 ## Arquitectura
@@ -99,8 +102,12 @@ El historial se almacena en el navegador y se reutiliza para:
 ## Instalación
 
 ```bash
-npm install
+cp .env.example .env    # 1. crear el archivo de variables de entorno
+$EDITOR .env             # 2. completar API_KEY=<tu key de Giphy>
+npm install              # 3. instalar dependencias (genera el archivo de entorno)
 ```
+
+El paso 3 es importante: el hook `postinstall` ejecuta `scripts/generate-env.mjs`, que crea `src/environments/environment.generated.ts` a partir del `.env`. Si ese archivo no existe, la compilación falla con `Cannot find module './environment.generated'`.
 
 ## Ejecución en desarrollo
 
@@ -138,14 +145,95 @@ Las pruebas unitarias se ejecutan con Vitest mediante el builder `@angular/build
 
 Los valores de entorno están definidos en:
 
-- `src/environments/environment.ts`
-- `src/environments/environment.development.ts`
+- `src/environments/environment.ts` (producción)
+- `src/environments/environment.development.ts` (desarrollo, se activa por `fileReplacements` en `angular.json`)
 
-Actualmente incluyen:
+Ambos incluyen:
 
 - nombre y slogan de la aplicación,
 - URL base de la API de Giphy,
 - API key usada por el servicio de GIFs.
+
+### API key desde `.env`
+
+La API key **no** está hardcodeada en los archivos de ambiente. Se lee de un archivo `.env` en la raíz del proyecto y se inyecta en build time:
+
+```text
+.env                          →  scripts/generate-env.mjs  →  src/environments/environment.generated.ts
+```
+
+`scripts/generate-env.mjs` lee la variable `API_KEY` y escribe un archivo generado con el valor:
+
+```ts
+// Generado por scripts/generate-env.mjs. No editar a mano.
+export const apiKey = '...';
+```
+
+Ese archivo está en `.gitignore`, igual que `.env`. Los archivos de ambiente lo importan:
+
+```ts
+import { apiKey } from './environment.generated';
+
+export const environment = {
+  production: true,
+  // ...
+  apiKey,
+  giphyUrl: 'https://api.giphy.com/v1'
+};
+```
+
+### Generar el archivo manualmente
+
+Si borraste el archivo generado o lo creaste en otra máquina, se regenera con:
+
+```bash
+npm run env:generate
+```
+
+También se genera automáticamente antes de cada tarea:
+
+| Script | Hook | Cuándo se ejecuta |
+| --- | --- | --- |
+| `npm install` | `postinstall` | Al instalar dependencias |
+| `npm start` | `prestart` | Antes de `ng serve` |
+| `npm run build` | `prebuild` | Antes de `ng build` |
+| `npm test` | `pretest` | Antes de `ng test` |
+| `npm run watch` | `prewatch` | Antes de `ng build --watch` |
+
+### Variables de entorno del sistema y CI
+
+La variable `API_KEY` del entorno del proceso tiene prioridad sobre el archivo `.env`, así que en CI se puede definir directamente:
+
+```bash
+API_KEY=<tu key> npm run build
+```
+
+Si no hay `.env` ni variable `API_KEY`, el generador avisa por consola y deja `apiKey: ''`:
+
+```text
+[env] API_KEY no definida. Define .env o la variable API_KEY.
+```
+
+La app compila y arranca, pero las llamadas a Giphy fallan por `api_key` inválido.
+
+### Clonar el repositorio en otra máquina
+
+El archivo `.env` es local y **no viaja en git**, así que hay que crearlo siempre:
+
+```bash
+git clone <url-del-repo>
+cd 06-gifs-angular-app
+cp .env.example .env
+$EDITOR .env             # completar API_KEY
+npm install              # el postinstall genera el archivo de entorno
+npm start
+```
+
+`.env.example` sí está versionado y sirve de plantilla.
+
+### Nota de seguridad
+
+Esta es una SPA: la API key se compila dentro del bundle JS y es visible para cualquiera que abra la app. El `.env` evita commitearla, pero **no** la protege en runtime. Para una key con permisos sensibles hace falta un proxy/backend. Además, como la key estuvo hardcodeada en commits anteriores, conviene **rotarla en Giphy** y limpiar el historial de git.
 
 ## Recursos estáticos
 

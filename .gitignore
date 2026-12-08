@@ -42,6 +42,10 @@ __screenshots__/
 # Local tooling
 /.bdbcopilot/
 
+# Env
+/.env
+/src/environments/environment.generated.ts
+
 # System files
 .DS_Store
 Thumbs.db

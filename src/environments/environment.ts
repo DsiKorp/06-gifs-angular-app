@@ -1,3 +1,5 @@
+import { apiKey } from './environment.generated';
+
 export const environment = {
   production: true,
   companyName: 'DskLabs',
@@ -6,6 +8,6 @@ export const environment = {
 
   // ApiKeys
   // https://developers.giphy.com/docs/api/endpoint/#search
-  apiKey: 'vG33JQ8s6prblmrrv14PEe2v5PI7A3YU',
+  apiKey,
   giphyUrl: 'https://api.giphy.com/v1'
 };
