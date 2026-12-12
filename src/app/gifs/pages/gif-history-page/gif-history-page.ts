@@ -14,13 +14,15 @@ export default class GifHistoryPage {
 
   gifService = inject(GifsService);
 
+  // por ruta activa observable.
   // query = inject(ActivatedRoute).params.subscribe(params => {
   //   console.log(params['query']);
   // });
 
-  // dinamic arguments by url
+  // dinamic arguments by url, cualquier observable se puede convertir a signal con toSignal
   query = toSignal(
     inject(ActivatedRoute).params.pipe(
+      // Solo toma el valor de query, si no existe, devuelve 'No query'
       map(params => params['query'] ?? 'No query')
     )
   );

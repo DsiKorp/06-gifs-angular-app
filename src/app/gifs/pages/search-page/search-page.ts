@@ -23,7 +23,7 @@ export default class SearchPage {
     console.log({ query });
     this.gifService.trendingGifsSearch.set([]);
     this.gifService.searchGifs(query).subscribe(response => {
-      //console.log({ response });
+      console.log({ response });
       this.gifs.set(response);
       //console.log('fin')
     });

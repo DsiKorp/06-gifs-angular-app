@@ -2,15 +2,15 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    // Provee el HttpClient with fetch implementation, nuevo estandar para Angular 17
-    provideHttpClient(withFetch()),
+    // FetchBackend es el backend por defecto desde Angular 22:  provideHttpClient(withFetch()) deprecated
+    provideHttpClient(),
     {
       provide: LocationStrategy,
       useClass: HashLocationStrategy

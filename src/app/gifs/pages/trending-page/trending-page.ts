@@ -31,6 +31,7 @@ export default class TrendingPage implements AfterViewInit {
   scrollStateService = inject(ScrollStateService);
   //gifs = computed(() => this.gifService.trendingGifs());
 
+  // se trae la referencia del div que contiene los grupos de gifs para poder controlar el scroll #groupDiv
   scrollDivRef = viewChild<ElementRef<HTMLDivElement>>('groupDiv');
 
   ngAfterViewInit(): void {

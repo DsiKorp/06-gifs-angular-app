@@ -21,7 +21,7 @@ El proyecto está organizado como una SPA con rutas lazy loaded, componentes sta
 - Angular 22
 - TypeScript 6
 - Angular Router
-- Angular HttpClient con `withFetch()`
+- Angular HttpClient con backend `fetch` (por defecto desde Angular 22)
 - Signals para manejo de estado local
 - Tailwind CSS 4
 - RxJS
@@ -246,7 +246,7 @@ La carpeta `public/` contiene los recursos visuales usados por la interfaz, por 
 
 ## Decisiones de implementación observadas en el código
 
-- Se usa `provideHttpClient(withFetch())` como implementación de `HttpClient`.
+- Se usa `provideHttpClient()`; `FetchBackend` es el backend por defecto desde Angular 22 (`withFetch()` quedó deprecado).
 - La navegación utiliza `HashLocationStrategy`.
 - Las páginas principales se cargan con `loadComponent`.
 - El estado de scroll se conserva mediante `ScrollStateService`.

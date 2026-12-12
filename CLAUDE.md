@@ -29,7 +29,7 @@ There is no lint script. Formatting is Prettier (`printWidth: 100`, `singleQuote
 
 ## Architecture
 
-**Bootstrap** — `src/main.ts` → `app.config.ts` provides `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)`, `provideHttpClient(withFetch())`, and `HashLocationStrategy`. There is no `zone.js` dependency, so the app runs zoneless: state changes must go through signals to trigger CD.
+**Bootstrap** — `src/main.ts` → `app.config.ts` provides `provideBrowserGlobalErrorListeners()`, `provideRouter(routes)`, `provideHttpClient()` (FetchBackend is the default since Angular 22; `withFetch()` is deprecated), and `HashLocationStrategy`. There is no `zone.js` dependency, so the app runs zoneless: state changes must go through signals to trigger CD.
 
 **Routing** (`app.routes.ts`) — `/dashboard` is a lazy `loadComponent` shell (`DashboardPage`) that renders the fixed side menu plus a child `<router-outlet>`; children `trending`, `search`, `history/:query` are also lazy. Unknown URLs redirect to `/dashboard/trending`.
 
