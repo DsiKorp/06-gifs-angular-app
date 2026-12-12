@@ -1,30 +1,57 @@
-<h2 class="text-2xl font-bold mt-5">Search Gifs</h2>
-<h3 class="text-sm text-gray-500">Search gifs by name, description, or tags</h3>
+<div class="flex h-full flex-col pt-14 lg:pt-0">
+  <header class="shrink-0 px-4 pt-6 sm:px-8">
+    <h1 class="text-3xl font-extrabold tracking-tight text-white">Buscar GIFs</h1>
+    <p class="mt-1 text-sm text-slate-400">Busca por nombre, descripción o etiquetas</p>
 
-<section class="flex flex-col gap-4">
-  <input type="text" placeholder="Search gifs..."
-    class="mt-3 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-    (keyup.enter)="txtSearch.value && onSearch(txtSearch.value)" #txtSearch />
-</section>
+    <form
+      class="mt-5 flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-1.5 transition focus-within:border-brand-400/60 focus-within:bg-white/10 focus-within:ring-2 focus-within:ring-brand-500/25"
+      (submit)="onSearch(txtSearch.value); $event.preventDefault()"
+    >
+      <i class="fa-solid fa-magnifying-glass ml-3 text-slate-400"></i>
+      <input
+        #txtSearch
+        type="search"
+        placeholder="Busca gifs..."
+        aria-label="Buscar gifs"
+        class="w-full bg-transparent py-2.5 text-white placeholder:text-slate-500 focus:outline-none"
+      />
+      <button
+        type="submit"
+        class="rounded-xl bg-gradient-to-r from-brand-500 to-fuchsia-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition hover:brightness-110 active:scale-95"
+      >
+        Buscar
+      </button>
+    </form>
 
-<!-- <section class="py-5 pl-5">
-  <gif-list [gifs]="gifs()" />
-</section> -->
-
-
-<!-- bg-red-500  -->
-<div class="h-screen overflow-y-scroll grid grid-cols-2 md:grid-cols-4 gap-4 pt-5"
-  (scroll)="onScroll($event, txtSearch)" #groupDiv>
-
-  @for(group of gifService.trendingGifSearchGroup(); track $index) {
-  <div class="grid gap-4">
-
-    @for(gif of group; track gif.id) {
-    <div>
-      <img class="h-full w-full rounded-lg object-cover" [src]="gif.url" [alt]="gif.title">
-    </div>
+    @if (gifService.searchHistoryKeys().length) {
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold tracking-widest text-slate-500 uppercase"
+          >Recientes</span
+        >
+        @for (key of gifService.searchHistoryKeys(); track key) {
+          <button
+            type="button"
+            (click)="onSearch(key)"
+            class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-brand-400/50 hover:bg-brand-500/15 hover:text-white"
+          >
+            {{ key }}
+          </button>
+        }
+      </div>
     }
-  </div>
-  }
+  </header>
+
+  <gifs-masonry-grid
+    class="mt-6"
+    [gifs]="gifService.trendingGifsSearch()"
+    [loading]="gifService.searchGifsLoading()"
+    [initialScrollTop]="scrollStateService.searchScrollState()"
+    (scrolledToBottom)="loadMore()"
+    (scrollPositionChange)="scrollStateService.searchScrollState.set($event)"
+  >
+    <div class="flex flex-col items-center gap-3 py-20 text-center">
+      <i class="fa-solid fa-magnifying-glass text-3xl text-slate-600"></i>
+      <p class="text-sm text-slate-500">Busca algo para empezar a ver resultados.</p>
+    </div>
+  </gifs-masonry-grid>
 </div>
-<!-- https://flowbite.com/docs/components/gallery/ -->

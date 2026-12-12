@@ -4,7 +4,7 @@ export const environment = {
   production: true,
   companyName: 'DskLabs',
   companyName2: 'DskGifs App',
-  companySlogan: 'Find the best GIFs¡',
+  companySlogan: 'Encuentra los mejores GIFs',
 
   // ApiKeys
   // https://developers.giphy.com/docs/api/endpoint/#search

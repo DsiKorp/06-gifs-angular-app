@@ -1,1 +1,122 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Superficies oscuras */
+  --color-ink-950: #05070f;
+  --color-ink-900: #0a0f1e;
+  --color-ink-800: #111a30;
+
+  /* Acento de marca */
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-slate-300 antialiased;
+  }
+
+  ::selection {
+    background-color: rgb(139 92 246 / 45%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(100 116 139 / 35%);
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(139 92 246 / 60%);
+    background-clip: content-box;
+  }
+}
+
+@utility glass {
+  background-color: rgb(255 255 255 / 4%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 8%);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, #c4b5fd, #f0abfc 45%, #67e8f9);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility skeleton {
+  background-image: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 4%) 0%,
+    rgb(255 255 255 / 10%) 50%,
+    rgb(255 255 255 / 4%) 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* Reglas sin capa: ganan a las utilidades de Tailwind */
+.side-drawer {
+  transform: translateX(0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 63.999rem) {
+  .side-drawer[data-closed='true'] {
+    transform: translateX(-100%);
+  }
+}
+
+.nav-item.is-active {
+  background-color: rgb(139 92 246 / 16%);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgb(167 139 250 / 35%);
+}

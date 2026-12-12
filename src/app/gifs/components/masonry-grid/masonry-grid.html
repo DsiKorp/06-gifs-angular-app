@@ -1,11 +1,41 @@
-<div class="h-screen grid overflow-y-scroll grid-cols-2 md:grid-cols-4 gap-4 pt-5" #scrollDiv (scroll)="onScroll()">
-  @for (group of groups(); track $index) {
-  <div class="grid gap-4">
-    @for (gif of group; track gif.id) {
-    <div>
-      <img class="h-full w-full rounded-lg object-cover" [src]="gif.url" [alt]="gif.title">
+<div #scrollDiv class="h-full overflow-y-auto px-4 pb-10 sm:px-8" (scroll)="onScroll()">
+  @if (loading() && !gifs().length) {
+    <div class="flex gap-4">
+      @for (column of columnSlots(); track $index) {
+        <div class="flex flex-1 flex-col gap-4">
+          @for (block of [0, 1, 2]; track block) {
+            <div class="skeleton h-48 animate-shimmer rounded-2xl border border-white/5"></div>
+          }
+        </div>
+      }
     </div>
-    }
-  </div>
+  } @else if (!gifs().length) {
+    <ng-content />
+  } @else {
+    <div class="flex gap-4">
+      @for (column of columns(); track $index) {
+        <div class="flex flex-1 flex-col gap-4">
+          @for (gif of column; track gif.id; let first = $first) {
+            <figure
+              class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-brand-400/40 hover:shadow-xl hover:shadow-brand-500/10"
+              [style.aspect-ratio]="aspectRatioStyle(gif)"
+            >
+              <img
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                [src]="gif.url"
+                [alt]="gif.title"
+                [attr.loading]="first ? 'eager' : 'lazy'"
+                decoding="async"
+              />
+              <figcaption
+                class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950 via-ink-950/70 to-transparent px-3 pt-8 pb-3 opacity-0 transition duration-300 group-hover:opacity-100"
+              >
+                <p class="truncate text-xs font-medium text-white">{{ gif.title }}</p>
+              </figcaption>
+            </figure>
+          }
+        </div>
+      }
+    </div>
   }
 </div>

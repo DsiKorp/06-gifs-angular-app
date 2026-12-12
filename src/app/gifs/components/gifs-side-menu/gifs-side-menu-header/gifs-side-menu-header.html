@@ -1,19 +1,24 @@
-<div id="logo" class="my-4 px-6">
-  <h1 class="text-lg md:text-2xl font-bold text-white">{{envs.companyName}}
-    <span class="text-blue-500">{{envs.companyName2}}
-    </span>
+<div class="px-6 pt-7 pb-4">
+  <p class="text-xs font-semibold tracking-widest text-slate-500 uppercase">
+    {{ envs.companyName }}
+  </p>
+  <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-gradient">
+    {{ envs.companyName2 }}
   </h1>
-  <p class="text-slate-500 text-sm">{{envs.companySlogan}}</p>
+  <p class="mt-1 text-sm text-slate-500">{{ envs.companySlogan }}</p>
 </div>
-<div id="profile" class="px-6 py-10">
-  <p class="text-slate-500">Welcome back,</p>
-  <img
-    ngSrc="/GifSearch.png"
-    class="w-full h-auto rounded-lg"
-    width="314"
-    height="209"
-    priority
-    alt="GifSearch"
-  />
+
+<div class="px-6 pb-6">
+  <div
+    class="overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-lg shadow-black/30"
+  >
+    <img
+      ngSrc="/GifSearch.png"
+      class="h-auto w-full opacity-90 transition duration-500 hover:opacity-100 hover:scale-105"
+      width="314"
+      height="209"
+      priority
+      alt="GifSearch"
+    />
+  </div>
 </div>
-<!-- https://flowbite.com/docs/components/gallery/ -->

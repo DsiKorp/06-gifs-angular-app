@@ -39,24 +39,25 @@ There is no lint script. Formatting is Prettier (`printWidth: 100`, `singleQuote
 |---|---|
 | `services/gifs.service.ts` | Central singleton state: signals for trending/search results, paging counters, search history; HTTP calls to Giphy |
 | `interfaces/giphy.interfaces.ts` | Raw Giphy API shapes |
-| `interfaces/gif.interface.ts` | Internal `Gif` model (`id`, `title`, `url`) |
-| `mapper/gif.mapper.ts` | Static mapper API response → `Gif[]` |
-| `components/masonry-grid/` | Scroll container + 3-per-row grid, emits `scrolledToBottom` / `scrollPositionChange` |
-| `components/gif-list/` | Simple list + item used only by the history page |
-| `components/gifs-side-menu/` | Fixed menu; header + options (dynamic history entries are commented out) |
-| `pages/` | `trending-page`, `search-page`, `gif-history-page` |
+| `interfaces/gif.interface.ts` | Internal `Gif` model (`id`, `title`, `url`, `width`, `height`) |
+| `mapper/gif.mapper.ts` | Static mapper API response → `Gif[]` (also extracts the image dimensions) |
+| `components/masonry-grid/` | True masonry layout (columns balanced by the real GIF height); scroll container, emits `scrolledToBottom` / `scrollPositionChange` |
+| `components/gifs-side-menu/` | Fixed menu on desktop, drawer on mobile; header + options (history entries included) |
+| `pages/` | `trending-page`, `search-page`, `gif-history-page` (all render `MasonryGrid`) |
 
-**`GifsService` specifics** — constructor kicks off `loadTrendingGifs()`. It holds two parallel paging flows (`trendingPage` / `trendingPageSearch`) and two "groups" computeds (`trendingGifGroup`, `trendingGifSearchGroup`) that slice results 3-by-3 for the grid layout. `searchGifs(query)` returns an `Observable<Gif[]>`; its `tap` side effect writes the query into `searchHistory` (a `Record<string, Gif[]>`) and appends to the results. A `computed` + `effect` pair mirrors `searchHistory` into `localStorage` under the key `gifs_history`, and it is rehydrated on service construction. The trending and search flows share the same `trendingGifsLoading` flag, so one blocks the other.
+**`GifsService` specifics** — constructor kicks off `loadTrendingGifs()`. It holds two parallel paging flows (`trendingPage` / `trendingPageSearch`) and two independent loading flags (`trendingGifsLoading` / `searchGifsLoading`), so a search is never blocked by the trending request. `searchGifs(query)` returns an `Observable<Gif[]>`; its `tap` side effect writes the query into `searchHistory` (a `Record<string, Gif[]>`) and appends to the results. A `computed` + `effect` pair mirrors `searchHistory` into `localStorage` under the key `gifs_history`, and it is rehydrated on service construction.
 
-**Scroll behaviour** — `TrendingPage`/`SearchPage` keep their own scroll offset in `ScrollStateService` (shared/services) and restore it in `ngAfterViewInit`; infinite scroll fires when `scrollTop + clientHeight + 300 >= scrollHeight`. `MasonryGrid` encapsulates the same logic, but the two pages still duplicate it inline and do not use the component yet.
+**Masonry layout** — `MasonryGrid` receives a flat `Gif[]` and does the layout itself: a `ResizeObserver` measures the container to pick the column count (2/3/4/5 by width), and each GIF is assigned to the shortest column using its real aspect ratio (`width`/`height` from the Giphy payload), so columns end up almost equal in height with no holes. Each tile reserves its space via `aspect-ratio`, so there is no layout shift while images load.
 
-**Styling** — Tailwind CSS 4 via `@tailwindcss/postcss` (`.postcssrc.json`), no config file; `src/styles.css` only has `@import "tailwindcss"`. Icons are Font Awesome classes.
+**Scroll behaviour** — every page renders `MasonryGrid`, which owns the scroll container and restores the offset from `ScrollStateService` (shared/services) once content is present; infinite scroll fires when `scrollTop + clientHeight + 300 >= scrollHeight`.
+
+**Styling** — Tailwind CSS 4 via `@tailwindcss/postcss` (`.postcssrc.json`), no config file; `src/styles.css` holds the `@theme` tokens (dark surfaces `ink-*`, accent `brand-*`), the custom utilities (`glass`, `text-gradient`, `skeleton`) and a couple of unlayered rules (`.side-drawer`, `.nav-item.is-active`) that must stay outside a layer to win over utilities. Icons are Font Awesome classes.
 
 **Environment** — `src/environments/environment.ts` (+ `.development.ts` swapped in the `development` configuration) holds the Giphy base URL and API key. The key is committed in the repo; do not add new secrets there.
 
 ## Gotchas
 
 - **No `baseUrl`** — TypeScript 6 deprecates it and TypeScript 7 removes it. The `@environments/*` alias lives in `tsconfig.json` `paths` as a relative path (`./src/environments/*`); all other imports must be relative (`../../interfaces/gif.interface`). Adding a `baseUrl` back will break the build.
-- **`src/app/gifs/pages/* copy/` and `src/app/gifs/services/gifs.service copy.ts`** are dead duplicates committed by mistake. They are still type-checked and bundled (the `src/**/*.ts` include in `tsconfig.app.json`), so edits to them must keep compiling — but they are unreferenced; prefer deleting them over maintaining them.
-- **`src/app/app.spec.ts`** has a failing case: `should render title` still expects the scaffold `<h1>Hello, gifs-app-angular</h1>`, but `app.html` only contains `<router-outlet />`. Fix the spec (not the template) if you need a green suite.
+- **Dead duplicates were removed** — the old `pages/* copy/` folders and `components/gif-list/` (replaced by `MasonryGrid`) are gone. Keep it that way: `src/**/*.ts` is type-checked and bundled, so leftover copies break the build when an API changes.
+- **`src/app/app.spec.ts`** checks that the `router-outlet` is rendered (the old `should render title` case expected the old scaffold `<h1>` and was fixed).
 - Comments in this repo are written in Spanish; keep that convention for comments and UI copy.

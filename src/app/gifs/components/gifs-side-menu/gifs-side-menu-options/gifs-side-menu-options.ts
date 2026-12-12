@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from "@angular/router";
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { GifsService } from '../../../services/gifs.service';
 
 interface MenuOption {
@@ -21,15 +21,15 @@ export class GifsSideMenuOptions {
   menuOptions: MenuOption[] = [
     {
       icon: 'fa-solid fa-chart-line',
-      label: 'Trending',
+      label: 'Tendencias',
       route: '/dashboard/trending',
-      subLabel: 'Discover trending GIFs',
+      subLabel: 'Descubre los GIFs en tendencia',
     },
     {
       icon: 'fa-solid fa-magnifying-glass',
-      label: 'Search',
+      label: 'Buscar',
       route: '/dashboard/search',
-      subLabel: 'Search for GIFs',
+      subLabel: 'Busca GIFs por nombre o etiqueta',
     },
   ];
 

@@ -1,32 +1,17 @@
-<!-- <gif-list [gifs]="gifs()" /> -->
+<div class="flex h-full flex-col pt-14 lg:pt-0">
+  <header class="shrink-0 px-4 pt-6 sm:px-8">
+    <h1 class="text-3xl font-extrabold tracking-tight text-white">Tendencias</h1>
+    <p class="mt-1 text-sm text-slate-400">Los GIFs más populares del momento</p>
+  </header>
 
-<!-- <section class="py-5 pl-5">
-  <gif-list [gifs]="gifService.trendingGifs()" />
-</section> -->
-
-
-<!-- https://flowbite.com/docs/components/gallery/ -->
-<!-- bg-red-500 -->
-<div
-  class="h-screen grid overflow-y-scroll grid-cols-2 md:grid-cols-4 gap-4 pt-5"
-  (scroll)="onScroll($event)"
-  #groupDiv
+  <gifs-masonry-grid
+    class="mt-6"
+    [gifs]="gifService.trendingGifs()"
+    [loading]="gifService.trendingGifsLoading()"
+    [initialScrollTop]="scrollStateService.trendingScrollState()"
+    (scrolledToBottom)="gifService.loadTrendingGifs()"
+    (scrollPositionChange)="scrollStateService.trendingScrollState.set($event)"
   >
-
-  @for(group of gifService.trendingGifGroup(); track $index) {
-
-  <div class="grid gap-4">
-
-    @for(gif of group; track $index) {
-    <div>
-      <img
-        class="h-full w-full rounded-lg object-cover"
-        [src]="gif.url"
-        [alt]="gif.title">
-    </div>
-    }
-  </div>
-  }
+    <p class="py-20 text-center text-sm text-slate-500">No hay GIFs para mostrar.</p>
+  </gifs-masonry-grid>
 </div>
-
-<!-- https://flowbite.com/docs/components/gallery/ -->

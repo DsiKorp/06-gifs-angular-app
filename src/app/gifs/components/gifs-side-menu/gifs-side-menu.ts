@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { GifsSideMenuOptions } from './gifs-side-menu-options/gifs-side-menu-options';
 import { GifsSideMenuHeader } from './gifs-side-menu-header/gifs-side-menu-header';
 
@@ -6,6 +6,8 @@ import { GifsSideMenuHeader } from './gifs-side-menu-header/gifs-side-menu-heade
   selector: 'gifs-side-menu',
   imports: [GifsSideMenuHeader, GifsSideMenuOptions],
   templateUrl: './gifs-side-menu.html',
-  //changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class GifsSideMenu { }
+export class GifsSideMenu {
+  open = input(false);
+  closed = output<void>();
+}

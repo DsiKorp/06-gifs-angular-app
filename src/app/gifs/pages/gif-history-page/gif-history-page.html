@@ -1,6 +1,25 @@
-<h3 class="text-2xl font-bold mt-4">{{ query() }}</h3>
-<hr>
+<div class="flex h-full flex-col pt-14 lg:pt-0">
+  <header class="shrink-0 px-4 pt-6 sm:px-8">
+    <div class="flex items-center gap-3">
+      <span
+        class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-fuchsia-500 text-lg text-white shadow-lg shadow-brand-500/25"
+      >
+        <i class="fa-solid fa-clock-rotate-left"></i>
+      </span>
+      <div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-white">{{ query() }}</h1>
+        <p class="mt-1 text-sm text-slate-400">
+          {{ gifsByKey().length }}
+          {{ gifsByKey().length === 1 ? 'resultado' : 'resultados' }} guardados
+        </p>
+      </div>
+    </div>
+  </header>
 
-<section class="py-5 pl-5">
-  <gif-list [gifs]="gifsByKey()" />
-</section>
+  <gifs-masonry-grid class="mt-6" [gifs]="gifsByKey()">
+    <div class="flex flex-col items-center gap-3 py-20 text-center">
+      <i class="fa-solid fa-folder-open text-3xl text-slate-600"></i>
+      <p class="text-sm text-slate-500">No hay GIFs guardados para esta búsqueda.</p>
+    </div>
+  </gifs-masonry-grid>
+</div>

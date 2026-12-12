@@ -1,6 +1,18 @@
-<div id="menu" class="w-[220px] bg-gray-900 min-h-screen z-10 text-slate-300 fixed left-0 h-screen overflow-y-scroll">
+<aside
+  class="side-drawer fixed inset-y-0 left-0 z-40 flex w-[280px] flex-col border-r border-white/10 bg-ink-900/95 backdrop-blur-xl"
+  [attr.data-closed]="!open()"
+>
+  <button
+    type="button"
+    class="absolute top-4 right-4 grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-white/10 hover:text-white lg:hidden"
+    aria-label="Cerrar menú"
+    (click)="closed.emit()"
+  >
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+
   <!-- gifs-side-menu-header -->
   <gifs-side-menu-header />
   <!-- gifs-side-menu-options -->
   <gifs-side-menu-options />
-</div>
+</aside>

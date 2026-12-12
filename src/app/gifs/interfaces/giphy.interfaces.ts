@@ -64,11 +64,11 @@ export interface FixedHeight {
 }
 
 export enum Rating {
-  G = "g",
+  G = 'g',
 }
 
 export enum Type {
-  GIF = "gif",
+  GIF = 'gif',
 }
 
 export interface User {
